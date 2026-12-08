@@ -17,7 +17,7 @@ pipeline {
             sh 'rm -rf *'  // Clean workspace
             git branch: 'main', 
                 credentialsId: 'your-git-credentials-id', 
-                url: 'https://github.com/divyasatpute/Day-18-valentine-day-project.git'
+                url: 'https://github.com/harshithaorsu-hub/Day-18-valentine-day-project.git'
             sh 'ls -lah'  // Verify that Dockerfile is present
         }
     }

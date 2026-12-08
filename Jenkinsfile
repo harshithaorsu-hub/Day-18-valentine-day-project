@@ -7,6 +7,7 @@ pipeline {
 
     environment {
         SCANNER_HOME = tool 'sonar'
+        DOCKER_IMAGE = 'harshitha0510/valentine:latest'
     }
 
     stages {
@@ -45,7 +46,7 @@ pipeline {
     steps {
         script {
             withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                sh 'docker build -t divyasatpute/valentine:latest . --no-cache'
+                sh 'docker build -t harshitha0510/valentine:latest . --no-cache'
             }
         }
     }
@@ -58,7 +59,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh 'docker push divyasatpute/valentine:latest'
+                        sh 'docker push harshitha0510/valentine:latest'
                     }
                 }
             }
@@ -66,7 +67,7 @@ pipeline {
 
         stage('Deploy to Container') {
             steps {
-                sh 'docker run -d --name valentine -p 8081:80 divyasatpute/valentine:latest'
+                sh 'docker run -d --name valentine -p 8081:80 harshitha0510/valentine:latest'
             }
         }
     }
